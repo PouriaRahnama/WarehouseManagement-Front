@@ -1,12 +1,12 @@
 
-export interface CreateInStockDocumentItem {
+export interface CreateStockDocumentItem {
   productId: string; 
   quantity: number;
 }
 
 
-export interface CreateInStockDocument {
+export interface CreateStockDocument {
   toWarehouseId?: string; 
   fromWarehouseId?: string
-  items: CreateInStockDocumentItem[];
+  items: CreateStockDocumentItem[];
 }

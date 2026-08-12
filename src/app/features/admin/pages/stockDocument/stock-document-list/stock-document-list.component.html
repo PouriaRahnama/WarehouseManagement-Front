@@ -94,6 +94,11 @@
                         <span class="details-icon">👁</span>
                         <span>جزئیات</span>
                     </button>
+                 @if (stockDocument.status !== 20) {
+                      <button type="button" class="details-btn" (click)="confirm(stockDocument.id)">
+                        <span>ثبت</span>
+                      </button>
+                    }
                   </td>
                 </tr>
               } @empty {

@@ -3,11 +3,11 @@ import { ApiService } from './api.service';
 import { Observable } from 'rxjs';
 import { ApiResponse } from '../models/api-response.model';
 import { PaginationResponse } from '../models/pagination-response.model';
-import { GetProducts, Product } from '../models/product.model';
-import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { CreateInStockDocument } from '../models/create-InStockDocument.model';
+import { CreateStockDocument } from '../models/create-InStockDocument.model';
 import { StockDocument } from '../models/StockDocument.model';
+import { ConfirmStockDocument } from '../models/confirm-StockDocument.model';
+
 
 @Injectable({
   providedIn: 'root'
@@ -18,16 +18,20 @@ export class StockDocumentService {
   private readonly endpoint = 'StockDocument'; 
 
 
-  createInStockDocument(createInStockDocument: CreateInStockDocument): Observable<ApiResponse<string>> {
+  createInStockDocument(createInStockDocument: CreateStockDocument): Observable<ApiResponse<string>> {
     return this.api.post<ApiResponse<string>>(`${this.endpoint}/CreateIn`, createInStockDocument);
   }
 
-  createOutStockDocument(createInStockDocument: CreateInStockDocument): Observable<ApiResponse<string>> {
+  createOutStockDocument(createInStockDocument: CreateStockDocument): Observable<ApiResponse<string>> {
     return this.api.post<ApiResponse<string>>(`${this.endpoint}/CreateOut`, createInStockDocument);
   }
 
-  createTransferStockDocument(createInStockDocument: CreateInStockDocument): Observable<ApiResponse<string>> {
+  createTransferStockDocument(createInStockDocument: CreateStockDocument): Observable<ApiResponse<string>> {
     return this.api.post<ApiResponse<string>>(`${this.endpoint}/CreateTransfer`, createInStockDocument);
+  }
+
+  confirmStockDocument(confirmStockDocument: ConfirmStockDocument): Observable<ApiResponse<boolean>> {
+    return this.api.post<ApiResponse<boolean>>(`${this.endpoint}/Confirm`, confirmStockDocument);
   }
 
   getAllStockDocuments(page: number = 1,

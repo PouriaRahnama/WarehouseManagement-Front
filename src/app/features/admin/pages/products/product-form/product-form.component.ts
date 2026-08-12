@@ -50,17 +50,11 @@ export class ProductFormComponent implements OnInit {
   }
 
   private initForm(): void {
-    // this.productForm = this.fb.group({
-    //   name: ['', [Validators.required, Validators.minLength(3)]],
-    //   price: [0, [Validators.required, Validators.min(1)]],
-    //   minimumStock: [0, [Validators.required, Validators.min(1)]] ,
-    //   unitOfMeasure: [null, [Validators.required]]
-    // });
     this.productForm = this.fb.group({
-      name: [''],
-      price: [0],
-      minimumStock: [0] ,
-      unitOfMeasure: [null]
+      name: ['', [Validators.required, Validators.minLength(3)]],
+      price: [0, [Validators.required, Validators.min(1)]],
+      minimumStock: [0, [Validators.required, Validators.min(1)]] ,
+      unitOfMeasure: [null, [Validators.required]]
     });
   }
 

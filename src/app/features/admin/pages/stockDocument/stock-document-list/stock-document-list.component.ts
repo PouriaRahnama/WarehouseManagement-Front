@@ -7,7 +7,6 @@ import { PaginationComponent } from "../../../../../shared/components/pagination
 import { JalaliDatePipe } from "../../../../../shared/pipes/jalali-date.pipe";
 import { ApiService } from '../../../../../core/services/api.service';
 import { ModalComponent } from "../../../../../shared/components/modal/modal.component";
-import { RouterLink } from '@angular/router';
 import { StockDocument } from "../../../../../core/models/StockDocument.model";
 import { StockDocumentService } from "../../../../../core/services/stock-document.service";
 import { StockDocumentTypePipe } from "../../../../../shared/pipes/stock-document-type.pipe";
@@ -15,20 +14,21 @@ import { StockDocumentStatusPipe } from "../../../../../shared/pipes/stock-docum
 import { WarehouseService } from "../../../../../core/services/warehouse.service";
 import { DOC_STATUS_OPTION, DocStatusOption } from "../../../../../core/models/doc-statuse.constant";
 import { DOC_TYPE_OPTION, DocTypeOption } from "../../../../../core/models/doc-type.constant";
-
+import { ConfirmStockDocument } from "../../../../../core/models/confirm-StockDocument.model";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
   selector: 'app-stock-document-list',
   standalone: true,
   imports: [CreateInStockDocumentModalComponent, CommonModule, PaginationComponent, JalaliDatePipe,
     ReactiveFormsModule,
-    ModalComponent, RouterLink, StockDocumentTypePipe, StockDocumentStatusPipe],
+    ModalComponent, StockDocumentTypePipe, StockDocumentStatusPipe],
   templateUrl: './stock-document-list.component.html',
   styleUrl: './stock-document-list.component.css'
 })
 
 
-export class StockDocumentListComponent {
+export class StockDocumentListComponent implements OnInit {
 
   searchForm!: FormGroup;
   baseUrl!: string;
@@ -42,8 +42,10 @@ export class StockDocumentListComponent {
   statuses : DocStatusOption[] = DOC_STATUS_OPTION;
   types : DocTypeOption[] = DOC_TYPE_OPTION;
   selectedStockDocument: StockDocument | null = null;
-  
+  confirmStockDoc : ConfirmStockDocument | null = null;
+
   constructor(
+    private toastr: ToastrService,
     private fb: FormBuilder,
     private stockDocumentService: StockDocumentService, private warehouseService: WarehouseService,
     private apiService:ApiService
@@ -58,15 +60,15 @@ export class StockDocumentListComponent {
       type: [null],
     });
 
-    this.loadProducts();
+    this.loadStockDocuments();
 
     this.searchForm.valueChanges.pipe(debounceTime(500)).subscribe(() => {
       this.page.set(1);
-      this.loadProducts();
+      this.loadStockDocuments();
     });
   }
   
-  loadProducts(): void {
+  loadStockDocuments(): void {
     this.loading.set(true);
 
     const number = this.searchForm.get('number')?.value?.trim();
@@ -120,7 +122,7 @@ export class StockDocumentListComponent {
 
   changePage(newPage: number): void {
     this.page.set(newPage);
-    this.loadProducts();
+    this.loadStockDocuments();
   }
 
   clearFilters(): void {
@@ -129,6 +131,21 @@ export class StockDocumentListComponent {
 
   openDetails(stockDocument: StockDocument) {
     this.selectedStockDocument = stockDocument;
+  }
+
+  confirm(id: string) {
+      this.confirmStockDoc! = { stockDocumentId: id };
+      this.stockDocumentService.confirmStockDocument(this.confirmStockDoc!)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.toastr.success(response.message || 'سند با موفقیت ثبت شد.', 'موفق');
+            this.loadStockDocuments();
+          }
+        },
+        error: (error) => {},
+      });
   }
 
   closeModal() {
@@ -144,12 +161,12 @@ export class StockDocumentListComponent {
 
   closeCreateDocModal(): void {
     this.showCreateDocModal = false;
-    this.loadProducts();
+     this.loadStockDocuments();
   }
 
   onDocCreated(): void {
     this.showCreateDocModal = false;
-    this.loadProducts();
+   this.loadStockDocuments();
   }
 
 }
