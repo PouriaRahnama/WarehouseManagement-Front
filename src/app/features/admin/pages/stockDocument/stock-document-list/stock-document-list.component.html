@@ -8,21 +8,42 @@
   <form [formGroup]="searchForm" class="search-card">
     <div class="filter-group"> 
       <div class="filter-field">
-        <label>نام محصول</label>
+        <label>کد سند</label>
         <div class="input-wrapper">
           <span class="material-icons">search</span>
-          <input type="text" placeholder="جستجو نام محصول..." formControlName="name" />
+          <input type="text" placeholder="جستجو کد سند..." formControlName="number" />
         </div>
       </div>
-
+ <div class="filter-group"> 
       <div class="filter-field">
-        <label>کد محصول</label>
+        <label>نوع سند  </label>
         <div class="input-wrapper">
-          <span class="material-icons">search</span>
-          <input type="text" placeholder="جستجو کد محصول ..." formControlName="code" />
+                  <select
+                      formControlName="type"
+                      class="form-control custom-input p-xl-2">
+                      <option [ngValue]="null" disabled>انتخاب کنید...</option>
+                      <option *ngFor="let type of types" [value]="type.id">
+                        {{ type.label }}
+                      </option>
+                    </select>
         </div>
       </div>
-
+ </div>
+  <div class="filter-group"> 
+      <div class="filter-field">
+        <label>وضعیت سند  </label>
+      <div class="input-wrapper">
+                <select
+                    formControlName="status"
+                    class="form-control custom-input p-xl-2">
+                    <option [ngValue]="null" disabled>انتخاب کنید...</option>
+                    <option *ngFor="let status of statuses" [value]="status.id">
+                      {{ status.label }}
+                    </option>
+                  </select>
+      </div>
+      </div>
+    </div>
       <div class="filter-actions">
         <button type="button" (click)="clearFilters()" class="clear-btn">
           <span class="material-icons">filter_alt_off</span>
@@ -102,23 +123,65 @@
     </div>
   </div>
 </div>
-<!-- استفاده از کامپوننت مودال -->
 <app-modal 
   [isOpen]="!!selectedStockDocument" 
   [title]="'جزئیات سند'"
   (close)="closeModal()">
 
-  <!-- هر چه اینجا بنویسید در بخش بدنه مودال نمایش داده می‌شود -->
-  @if (selectedStockDocument) {
-    <div class="product-details-grid">
-      <div class="detail-item"><strong>کد سند:</strong> {{selectedStockDocument.number}}</div>
-      <div class="detail-item"><strong>نوع سند:</strong> {{selectedStockDocument.type | stockDocumentType }}</div>
-      <div class="detail-item"><strong>وضعیت سند:</strong> {{selectedStockDocument.status  | stockDocumentStatus}}</div>
-      <div class="detail-item"><strong>انتفال به انبار:</strong> {{selectedStockDocument.toWarehouseIdName ?? '-' }}</div>
-      <div class="detail-item"><strong>خروج از انبار:</strong> {{selectedStockDocument.fromWarehouseName ?? '-' }}</div>
-      <div class="detail-item"><strong> تاریخ ثبت:</strong> {{selectedStockDocument.createdDateTime | persianDate}}</div>
+@if (selectedStockDocument) {
+  <!-- اطلاعات اصلی فاکتور -->
+  <div class="invoice-info-grid">
+
+    <div class="info-item">
+      <span>نوع سند:  </span>
+      <strong>{{selectedStockDocument.type | stockDocumentType }}</strong>
     </div>
-  }
+
+    <div class="info-item">
+      <span>وضعیت سند:</span>
+      <strong>{{selectedStockDocument.status  | stockDocumentStatus}}</strong>
+    </div>
+
+    <div class="info-item">
+      <span> انتفال به انبار: </span>
+      <strong>{{selectedStockDocument.toWarehouseIdName ?? '-' }}</strong>
+    </div>
+
+      <div class="info-item">
+      <span> خروج از انبار: </span>
+      <strong>{{selectedStockDocument.fromWarehouseName ?? '-' }}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>تاریخ ثبت</span>
+      <strong>{{selectedStockDocument.createdDateTime | persianDate}}</strong>
+    </div>
+
+  </div>
+  <!-- جدول آیتم های فاکتور -->
+  <div class="invoice-items-table">
+
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>کالا</th>
+          <th>تعداد</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of selectedStockDocument.stockDocumentItemsDto; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.productName }}</td>
+          <td>{{ item.quantity }}</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+}
 </app-modal>
 
 

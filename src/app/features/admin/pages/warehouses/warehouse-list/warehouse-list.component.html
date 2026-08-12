@@ -108,19 +108,36 @@
     </div>
   </div>
 </div>
-<!-- استفاده از کامپوننت مودال -->
+
 <app-modal 
   [isOpen]="!!selectedWarehouse" 
-  [title]="'جزئیات انبار: ' + selectedWarehouse?.name"
+  [title]="'جزئیات انبار'"
   (close)="closeModal()">
 
-  <!-- هر چه اینجا بنویسید در بخش بدنه مودال نمایش داده می‌شود -->
-  @if (selectedWarehouse) {
-    <div class="product-details-grid">
-      <div class="detail-item"><strong>کد:</strong> {{selectedWarehouse.code}}</div>
-      <div class="detail-item"><strong> آدرس انبار:</strong> {{selectedWarehouse.location }}</div>
-      <div class="detail-item"><strong> تاریخ ثبت:</strong> {{selectedWarehouse.createdDateTime | persianDate}}</div>
-    </div>
-  }
+@if (selectedWarehouse) {
+  <!-- اطلاعات اصلی فاکتور -->
+  <div class="invoice-info-grid">
 
+    <div class="info-item">
+      <span>نام :  </span>
+      <strong>{{selectedWarehouse.name}}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>کد:  </span>
+      <strong>{{selectedWarehouse.code}}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>آدرس انبار::</span>
+      <strong>{{selectedWarehouse.location }}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>تاریخ ثبت:</span>
+      <strong>{{selectedWarehouse.createdDateTime | persianDate}}</strong>
+    </div>
+  </div>
+
+}
 </app-modal>

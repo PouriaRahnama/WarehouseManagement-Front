@@ -13,6 +13,8 @@ import { StockDocumentService } from "../../../../../core/services/stock-documen
 import { StockDocumentTypePipe } from "../../../../../shared/pipes/stock-document-type.pipe";
 import { StockDocumentStatusPipe } from "../../../../../shared/pipes/stock-document-status.pipe";
 import { WarehouseService } from "../../../../../core/services/warehouse.service";
+import { DOC_STATUS_OPTION, DocStatusOption } from "../../../../../core/models/doc-statuse.constant";
+import { DOC_TYPE_OPTION, DocTypeOption } from "../../../../../core/models/doc-type.constant";
 
 
 @Component({
@@ -37,6 +39,8 @@ export class StockDocumentListComponent {
   totalPages = signal(0);
   page = signal(1);
   pageSize = signal(5);
+  statuses : DocStatusOption[] = DOC_STATUS_OPTION;
+  types : DocTypeOption[] = DOC_TYPE_OPTION;
   selectedStockDocument: StockDocument | null = null;
   
   constructor(
@@ -49,8 +53,9 @@ export class StockDocumentListComponent {
     this.baseUrl = this.apiService.baseUrlForImages;
     
     this.searchForm = this.fb.group({
-      name: [''],
-      code: [''],
+      number: [''],
+      status: [null],
+      type: [null],
     });
 
     this.loadProducts();
@@ -64,15 +69,19 @@ export class StockDocumentListComponent {
   loadProducts(): void {
     this.loading.set(true);
 
-    const name = this.searchForm.get('name')?.value?.trim();
-    const code = this.searchForm.get('code')?.value?.trim();
+    const number = this.searchForm.get('number')?.value?.trim();
+    const status = this.searchForm.get('status')?.value ?? 0;
+    const type = this.searchForm.get('type')?.value ?? 0;
     let filters: string[] = [];
 
-    if (name) {
-      filters.push(`name=*${name}`);
+    if (number) {
+      filters.push(`number=*${number}`);
     }
-    if (code) {
-      filters.push(`code=*${code}`);
+    if (status) {
+      filters.push(`status=${status}`);
+    }
+    if (type) {
+      filters.push(`type=${type}`);
     }
     const filter = filters.join(',');
 

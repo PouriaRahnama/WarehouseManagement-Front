@@ -114,26 +114,50 @@
     </div>
   </div>
 </div>
-<!-- استفاده از کامپوننت مودال -->
+
 <app-modal 
   [isOpen]="!!selectedProduct" 
   [title]="'جزئیات محصول: ' + selectedProduct?.name"
   (close)="closeModal()">
 
-  <!-- هر چه اینجا بنویسید در بخش بدنه مودال نمایش داده می‌شود -->
-  @if (selectedProduct) {
-    <div class="product-details-grid">
-      <div class="detail-item"><strong>کد:</strong> {{selectedProduct.code}}</div>
-      <div class="detail-item"><strong>قیمت:</strong> {{selectedProduct.price | separateAmount}}</div>
-      <div class="detail-item"><strong>تاریخ ثبت:</strong> {{selectedProduct.createdDateTime | persianDate}}</div>
-      <div class="detail-item"><strong>فعال / غیرفعال :</strong> {{selectedProduct.isActive | status }}</div>
-      <div class="detail-item"><strong>واحد:</strong> {{selectedProduct.unitOfMeasure | unitLabel}}</div>
-      <div class="detail-item"><strong>حداقل موجودی:</strong> {{selectedProduct.minimumStock }}</div>
-      <div class="text-center mt-3">
-        <img [src]="selectedProduct.imagePath ? baseUrl + selectedProduct.imagePath : 'images/no-image.png'" 
-             class="img-fluid rounded" style="max-height: 200px;">
-      </div>
-    </div>
-  }
+@if (selectedProduct) {
+  <!-- اطلاعات اصلی فاکتور -->
+  <div class="invoice-info-grid">
 
+    <div class="info-item">
+      <span>کد:  </span>
+      <strong>{{selectedProduct.code}}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>قیمت:</span>
+      <strong>{{selectedProduct.price | separateAmount}}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>  فعال / غیرفعال: </span>
+      <strong>{{selectedProduct.isActive | status }}</strong>
+    </div>
+
+    <div class="info-item">
+      <span> واحد: </span>
+      <strong>{{selectedProduct.unitOfMeasure | unitLabel}}</strong>
+    </div>
+
+    <div class="info-item">
+      <span> حداقل موجودی:</span>
+      <strong>{{selectedProduct.minimumStock }}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>تاریخ ثبت:</span>
+      <strong>{{selectedProduct.createdDateTime | persianDate}}</strong>
+    </div>
+  </div>
+
+  <div class="text-center mt-3">
+      <img [src]="selectedProduct.imagePath ? baseUrl + selectedProduct.imagePath : 'images/no-image.png'" 
+             class="img-fluid rounded" style="max-height: 200px;">
+  </div>
+}
 </app-modal>
