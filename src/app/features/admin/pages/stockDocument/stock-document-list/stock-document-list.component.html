@@ -1,0 +1,129 @@
+<div class="page-container">
+
+  <button type="button" class="create-btn text-decoration-none " (click)="openCreateDocModal()">
+   سند (ورود کالا و خروج کالا و انتقال کالا)
+  </button>
+
+  <!-- بخش فیلترها -->
+  <form [formGroup]="searchForm" class="search-card">
+    <div class="filter-group"> 
+      <div class="filter-field">
+        <label>نام محصول</label>
+        <div class="input-wrapper">
+          <span class="material-icons">search</span>
+          <input type="text" placeholder="جستجو نام محصول..." formControlName="name" />
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label>کد محصول</label>
+        <div class="input-wrapper">
+          <span class="material-icons">search</span>
+          <input type="text" placeholder="جستجو کد محصول ..." formControlName="code" />
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" (click)="clearFilters()" class="clear-btn">
+          <span class="material-icons">filter_alt_off</span>
+          <span>پاک کردن فیلتر</span>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- بخش اصلی لیست اسناد -->
+  <div class="users-card">
+    <div class="card-header-modern">
+      <h2 class="title">لیست اسناد</h2>
+      <span class="total-badge">تعداد کل: {{ totalCount() }}</span>
+    </div>
+
+    <div class="card-body">
+      @if (loading()) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <span>در حال بارگذاری اطلاعات...</span>
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>کد سند</th>
+                <th>نوع سند  </th>
+                <th>وضعیت سند </th>
+                <th>انتقال به انبار </th>
+                <th>خروج از انبار </th>
+                <th>تاریخ ثبت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (stockDocument of stockDocuments(); track stockDocument.id) {
+                <tr>
+                  <td class="user-name-cell">{{ stockDocument.number }}</td>
+                  <td>{{ stockDocument.type | stockDocumentType}}</td>
+                  <td>{{ stockDocument.status | stockDocumentStatus}}</td> 
+                  <td>{{ stockDocument.toWarehouseIdName ?? '-' }}</td> 
+                  <td>{{  stockDocument.fromWarehouseName ?? '-'}}</td> 
+                  <td class="date-cell">{{ stockDocument.createdDateTime | persianDate }}</td>
+                  <td class="action-cell">
+                    <button type="button" class="details-btn" (click)="openDetails(stockDocument)">
+                        <span class="details-icon">👁</span>
+                        <span>جزئیات</span>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="7" class="empty-state">
+                    <div class="empty-content">
+                      <span class="material-icons">info_outline</span>
+                      <p>سندی با این مشخصات یافت نشد</p>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-wrapper">
+          <app-pagination
+            [totalPages]="totalPages()"
+            [page]="page()"
+            [pageSize]="pageSize()"
+            [totalCount]="totalCount()"
+            (pageChange)="changePage($event)">
+          </app-pagination>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+<!-- استفاده از کامپوننت مودال -->
+<app-modal 
+  [isOpen]="!!selectedStockDocument" 
+  [title]="'جزئیات سند'"
+  (close)="closeModal()">
+
+  <!-- هر چه اینجا بنویسید در بخش بدنه مودال نمایش داده می‌شود -->
+  @if (selectedStockDocument) {
+    <div class="product-details-grid">
+      <div class="detail-item"><strong>کد سند:</strong> {{selectedStockDocument.number}}</div>
+      <div class="detail-item"><strong>نوع سند:</strong> {{selectedStockDocument.type | stockDocumentType }}</div>
+      <div class="detail-item"><strong>وضعیت سند:</strong> {{selectedStockDocument.status  | stockDocumentStatus}}</div>
+      <div class="detail-item"><strong>انتفال به انبار:</strong> {{selectedStockDocument.toWarehouseIdName ?? '-' }}</div>
+      <div class="detail-item"><strong>خروج از انبار:</strong> {{selectedStockDocument.fromWarehouseName ?? '-' }}</div>
+      <div class="detail-item"><strong> تاریخ ثبت:</strong> {{selectedStockDocument.createdDateTime | persianDate}}</div>
+    </div>
+  }
+</app-modal>
+
+
+ <app-create-in-stock-document-modal
+  *ngIf="showCreateDocModal"
+  (closeModal)="closeCreateDocModal()"
+  (createDocCreated)="onDocCreated()">
+</app-create-in-stock-document-modal>

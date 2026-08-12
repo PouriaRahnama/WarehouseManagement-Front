@@ -26,7 +26,7 @@ export class ProductService {
     getProducts(
       filter: string = ''): Observable<ApiResponse<PaginationResponse<GetProducts>>> {
       return this.api.get<ApiResponse<PaginationResponse<GetProducts>>>(
-      `${this.endpoint}/GetProducts?Filter=${filter}`
+      `${this.endpoint}/GetProductNames?Filter=${filter}`
       );
     }
 

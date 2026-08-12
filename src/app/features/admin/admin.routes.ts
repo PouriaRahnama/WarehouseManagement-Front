@@ -33,5 +33,9 @@ export const AdminRoutes: Routes = [
     path: 'warehouses/edit/:id',
     loadComponent: () => import('./pages/warehouses/warehouse-form/warehouse-form.component').then(m => m.WarehouseFormComponent)
   },
+  {
+    path: 'stockDocument',
+    loadComponent: () => import('./pages/stockDocument/stock-document-list/stock-document-list.component').then(m => m.StockDocumentListComponent)
+  },
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
 ];

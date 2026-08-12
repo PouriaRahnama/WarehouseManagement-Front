@@ -1,0 +1,115 @@
+<div class="modal-overlay" (click)="closeModal.emit()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    
+    <!-- دکمه ضربدر برای بستن -->
+    <button class="close-x" (click)="closeModal.emit()">&times;</button>
+
+    <!-- هدر مراحل -->
+    <div class="modal-header-steps">
+      <div class="step" [class.active]="currentStep() === 1">
+        <span class="step-num">۱</span>
+        انتخاب انبار
+      </div>
+      <div class="step-divider"></div>
+      <div class="step" [class.active]="currentStep() === 2">
+        <span class="step-num">۲</span>
+       انتخاب اقلام
+      </div>
+    </div>
+
+    <form [formGroup]="createInForm" (ngSubmit)="onSubmit()">
+      
+      <!-- مرحله اول: انتخاب انبار -->
+      <div *ngIf="currentStep() === 1" class="step-content">
+
+        <div class="form-group">
+          <label>انبار مبدا را انتخاب کنید (جهت سند خروج کالا) </label>
+          <select formControlName="fromWarehouseId" class="form-control">
+            <option [ngValue]="null">انتخاب کنید...</option>
+            <option *ngFor="let w of warehouses" [ngValue]="w.warehouseId">{{ w.name }}</option>
+          </select>
+        <app-field-error [control]="createInForm.get('fromWarehouseId')"
+         message= "انتخاب انبار الزامی است"></app-field-error>
+        </div>
+
+        <div class="form-group">
+          <label>انبار مقصد را انتخاب کنید (جهت سند ورود کالا) </label>
+          <select formControlName="toWarehouseId" class="form-control">
+            <option [ngValue]="null">انتخاب کنید...</option>
+            <option *ngFor="let w of warehouses" [ngValue]="w.warehouseId">{{ w.name }}</option>
+          </select>
+        <app-field-error [control]="createInForm.get('toWarehouseId')"
+         message= "انتخاب انبار الزامی است"></app-field-error>
+        </div>
+
+      </div>
+
+<!-- مرحله دوم: افزودن محصولات -->
+<div *ngIf="currentStep() === 2" class="step-content">
+  <div class="items-header">
+    <span>لیست کالاها</span>
+    <button type="button" class="btn-add" (click)="addItem()">+ افزودن کالا</button>
+  </div>
+
+  <div formArrayName="items" class="items-scroll-area">
+    <div
+      *ngFor="let item of items.controls; let i = index"
+      [formGroupName]="i"
+      class="product-row"
+    >
+      <div class="form-group">
+        <select formControlName="productId" class="form-control">
+          <option [ngValue]="null">انتخاب محصول...</option>
+          <option *ngFor="let p of products" [ngValue]="p.productId">
+            {{ p.name }}
+          </option>
+        </select>
+
+        <app-field-error
+          [control]="item.get('productId')"
+          message="انتخاب محصول الزامی است"
+        ></app-field-error>
+      </div>
+
+      <div class="form-group">
+        <input
+          type="number"
+          formControlName="quantity"
+          class="form-control"
+          placeholder="تعداد"
+        />
+      </div>
+
+
+      <button
+        type="button"
+        class="btn-remove del"
+        (click)="removeItem(i)"
+        [disabled]="items.length === 1"
+      >
+        ×
+      </button>
+    </div>
+  </div>
+</div>
+
+      <!-- فوتر مودال و دکمه‌های ناوبری -->
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" (click)="closeModal.emit()">انصراف</button>
+        
+        <div class="nav-buttons">
+          <button type="button" *ngIf="currentStep() === 2" class="btn-outline" (click)="prevStep()">مرحله قبل</button>
+          
+          <button type="button" *ngIf="currentStep() === 1" class="btn-primary" (click)="nextStep()">
+            مرحله بعد
+          </button>
+          
+          <button type="submit" *ngIf="currentStep() === 2" class="btn-success" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'در حال ثبت...' : 'تایید و ثبت نهایی' }}
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

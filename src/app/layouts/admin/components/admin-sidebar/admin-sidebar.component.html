@@ -33,6 +33,14 @@
         </a>
       </li>
 
+<li routerLinkActive="active">
+  <a routerLink="/admin/stockDocument">
+    <!-- تغییر نام آیکون از warehouse به description -->
+    <span class="material-icons">description</span>
+    <span *ngIf="uiService.isSidebarOpen()">اسناد</span>
+  </a>
+</li>
+
 
     </ul>
 
