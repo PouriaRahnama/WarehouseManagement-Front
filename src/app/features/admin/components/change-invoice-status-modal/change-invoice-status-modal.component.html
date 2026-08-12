@@ -1,0 +1,55 @@
+<div class="modal-overlay" (click)="closeModal.emit()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+
+    <button class="close-x" type="button" (click)="closeModal.emit()">
+      &times;
+    </button>
+
+    <div class="modal-title">
+      تغییر وضعیت فاکتور
+    </div>
+
+    <form [formGroup]="statusForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>وضعیت جدید فاکتور</label>
+
+        <select formControlName="status" class="form-control">
+          <option [ngValue]="null">انتخاب کنید...</option>
+
+          <option
+            *ngFor="let item of statuses"
+            [ngValue]="item.value"
+          >
+            {{ item.label }}
+          </option>
+        </select>
+
+        <app-field-error
+          [control]="statusForm.get('status')"
+          message="انتخاب وضعیت الزامی است"
+        ></app-field-error>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="closeModal.emit()"
+          [disabled]="isSubmitting"
+        >
+          انصراف
+        </button>
+
+        <button
+          type="submit"
+          class="btn-success"
+          [disabled]="isSubmitting"
+        >
+          {{ isSubmitting ? 'در حال ثبت...' : 'ثبت تغییر وضعیت' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

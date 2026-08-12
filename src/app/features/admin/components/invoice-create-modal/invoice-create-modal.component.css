@@ -1,0 +1,222 @@
+/* لایه تیره پشت مودال */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  backdrop-filter: blur(3px);
+  direction: rtl;
+}
+
+/* ظرف اصلی مودال */
+.modal-container {
+  background: white;
+  width: 750px;
+  max-width: 95%;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.close-x {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+}
+
+/* هدر مراحل */
+.modal-header-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.step.active {
+  color: #2563eb;
+}
+
+.step-num {
+  width: 25px;
+  height: 25px;
+  background: #f1f5f9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.active .step-num {
+  background: #2563eb;
+  color: white;
+}
+
+.step-divider {
+  width: 60px;
+  height: 2px;
+  background: #f1f5f9;
+  margin: 0 15px;
+}
+
+/* استایل فرم */
+.step-content {
+  min-height: 200px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #334155;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+/* ردیف محصولات */
+.items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.product-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 40px;
+  gap: 10px;
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* دکمه‌ها */
+.modal-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-success {
+  background: #10b981;
+  color: white;
+}
+
+.btn-outline {
+  background: white;
+  border: 1px solid #e2e8f0;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.btn-add {
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 13px;
+}
+
+.btn-remove {
+  background: #fee2e2;
+  color: #ef4444;
+  font-size: 18px;
+}
+
+.error-text {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.items-scroll-area {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-left: 6px;
+  padding-right: 2px;
+}
+.items-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.items-scroll-area::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.items-scroll-area::-webkit-scrollbar-thumb {
+  background: #c7c7c7;
+  border-radius: 10px;
+}
+
+.items-scroll-area::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}

@@ -1,0 +1,126 @@
+<div class="page-container">
+
+    <a routerLink="/admin/warehouses/create" class="create-btn text-decoration-none">
+         <span>افزودن انبار </span>
+    </a>
+  <!-- بخش فیلترها -->
+  <form [formGroup]="searchForm" class="search-card">
+    <div class="filter-group"> 
+      <div class="filter-field">
+        <label>نام انبار</label>
+        <div class="input-wrapper">
+          <span class="material-icons">search</span>
+          <input type="text" placeholder="جستجو نام انبار..." formControlName="name" />
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label>کد انبار </label>
+        <div class="input-wrapper">
+          <span class="material-icons">search</span>
+          <input type="text" placeholder="جستجو کد انبار ..." formControlName="code" />
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label>آدرس انبار </label>
+        <div class="input-wrapper">
+          <span class="material-icons">search</span>
+          <input type="text" placeholder="جستجو آدرس انبار ..." formControlName="location" />
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" (click)="clearFilters()" class="clear-btn">
+          <span class="material-icons">filter_alt_off</span>
+          <span>پاک کردن فیلتر</span>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- بخش اصلی لیست انبارها -->
+  <div class="users-card">
+    <div class="card-header-modern">
+      <h2 class="title">لیست انبارها</h2>
+      <span class="total-badge">تعداد کل: {{ totalCount() }}</span>
+    </div>
+
+    <div class="card-body">
+      @if (loading()) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <span>در حال بارگذاری اطلاعات...</span>
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>نام انبار</th>
+                <th>کد انبار</th>
+                <th>آدرس انبار </th>
+                <th>تاریخ ثبت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (warehouse of warehouses(); track warehouse.warehouseId) {
+                <tr>
+                  <td class="user-name-cell">{{ warehouse.name }}</td>
+                  <td>{{ warehouse.code }}</td>
+                  <td>{{ warehouse.location}}</td> 
+                  <td class="date-cell">{{ warehouse.createdDateTime | persianDate }}</td>
+                  <td class="action-cell">
+                    <button type="button" class="details-btn" (click)="openDetails(warehouse)">
+                        <span class="details-icon">👁</span>
+                        <span>جزئیات</span>
+                    </button>
+                     <a [routerLink]="['/admin/warehouses/edit', warehouse.warehouseId]" class="edit-btn text-decoration-none">
+                        <span>ویرایش</span>
+                     </a>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="7" class="empty-state">
+                    <div class="empty-content">
+                      <span class="material-icons">info_outline</span>
+                      <p>انباری با این مشخصات یافت نشد</p>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-wrapper">
+          <app-pagination
+            [totalPages]="totalPages()"
+            [page]="page()"
+            [pageSize]="pageSize()"
+            [totalCount]="totalCount()"
+            (pageChange)="changePage($event)">
+          </app-pagination>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+<!-- استفاده از کامپوننت مودال -->
+<app-modal 
+  [isOpen]="!!selectedWarehouse" 
+  [title]="'جزئیات انبار: ' + selectedWarehouse?.name"
+  (close)="closeModal()">
+
+  <!-- هر چه اینجا بنویسید در بخش بدنه مودال نمایش داده می‌شود -->
+  @if (selectedWarehouse) {
+    <div class="product-details-grid">
+      <div class="detail-item"><strong>کد:</strong> {{selectedWarehouse.code}}</div>
+      <div class="detail-item"><strong> آدرس انبار:</strong> {{selectedWarehouse.location }}</div>
+      <div class="detail-item"><strong> تاریخ ثبت:</strong> {{selectedWarehouse.createdDateTime | persianDate}}</div>
+    </div>
+  }
+
+</app-modal>

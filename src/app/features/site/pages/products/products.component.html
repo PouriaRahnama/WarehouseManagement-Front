@@ -1,0 +1,117 @@
+<section class="products-page" dir="rtl">
+  <div class="container">
+
+    <div class="page-header">
+      <div class="title-box">
+        <h2>محصولات فروشگاه</h2>
+        <p>لیست محصولات موجود در فروشگاه</p>
+      </div>
+
+
+<form class="filter-box" [formGroup]="searchForm" (ngSubmit)="loadProducts()">
+  <div class="search-box">
+
+    <select formControlName="searchBy" class="search-select">
+      <option value="name">بر اساس نام</option>
+      <option value="code">بر اساس کد</option>
+    </select>
+
+    <input
+      type="text"
+      placeholder="جستجوی محصول..."
+      formControlName="q"
+    />
+
+    <button type="submit" class="search-btn">
+      جستجو
+    </button>
+     <button type="submit" class="search-btn bg-danger" (click)="ResetForm()">
+      حذف
+    </button>
+
+  </div>
+</form>
+
+
+    </div>
+
+    @if (products().length === 0) {
+      <div class="empty-state">
+        <h3>محصولی یافت نشد</h3>
+        <p>لطفاً فیلتر را تغییر بده یا دوباره تلاش کن.</p>
+      </div>
+    } @else {
+      <div class="products-grid">
+        @for (product of products(); track product.productId) {
+          <div class="product-card">
+
+            <div class="product-image">
+              @if (product.imagePath) {
+                <img
+                  [src]="baseUrl + product.imagePath"
+                  [alt]="product.name"
+                >
+              } @else {
+                <img
+                  src="images/no-image.png"
+                  alt="no image"
+                >
+              }
+            </div>
+
+            <div class="product-body">
+
+             <div class="product-info">
+                <h3 class="product-name">{{ product.name }}</h3>
+                <span class="product-code">{{ product.code }}</span>
+                </div>
+
+              <div class="product-footer">
+                <div class="price">
+                  {{ product.price | separateAmount }} تومان
+                </div>
+
+                <button type="button" class="buy-btn" (click)="openDetails(product)">
+                  اطلاعات بیشتر
+                </button>             
+              </div>             
+            </div>
+
+          </div>
+        }
+      </div>
+    }
+
+    <div class="pagination-wrapper" >
+      <app-pagination
+        [totalPages]="totalPages()"
+        [page]="page()"
+        [pageSize]="pageSize()"
+        [totalCount]="totalCount()"
+        (pageChange)="changePage($event)">
+      </app-pagination>
+    </div>
+  </div>
+</section>   
+
+<!-- استفاده از کامپوننت مودال -->
+<app-modal 
+  [isOpen]="!!selectedProduct" 
+  [title]="'جزئیات محصول: ' + selectedProduct?.name"
+  (close)="closeModal()">
+
+  <!-- هر چه اینجا بنویسید در بخش بدنه مودال نمایش داده می‌شود -->
+  @if (selectedProduct) {
+    <div class="product-details-grid">
+      <div class="detail-item"><strong>کد:</strong> {{selectedProduct.code}}</div>
+      <div class="detail-item"><strong>قیمت:</strong> {{selectedProduct.price | separateAmount}}</div>
+      <div class="detail-item"><strong>تاریخ ثبت:</strong> {{selectedProduct.createdDateTime | persianDate}}</div>
+
+      <div class="text-center mt-3">
+        <img [src]="selectedProduct.imagePath ? baseUrl + selectedProduct.imagePath : 'images/no-image.png'" 
+             class="img-fluid rounded" style="max-height: 200px;">
+      </div>
+    </div>
+  }
+
+</app-modal>

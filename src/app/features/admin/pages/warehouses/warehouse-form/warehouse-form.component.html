@@ -1,0 +1,82 @@
+<div class="product-form-page container mt-5" dir="rtl">
+  <div class="form-shell">
+
+    <!-- Header -->
+    <div class="form-topbar">
+      <div>
+        <h4 class="form-title">افزودن انبار</h4>
+        <p class="form-subtitle">اطلاعات انبار جدید را وارد کنید</p>
+      </div>
+
+      <a routerLink="/admin/warehouses" class="btn-back">
+        بازگشت به لیست
+      </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+      <form [formGroup]="warehouseForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group-custom mb-4">
+          <label class="form-label-custom">نام انبار </label>
+
+          <div class="input-wrapper">
+            <input
+              type="text"
+              formControlName="name"
+              class="form-control custom-input"
+              placeholder="مثلاً انبار 1  "
+              [class.is-invalid]="warehouseForm.get('name')?.invalid && warehouseForm.get('name')?.touched"
+            />
+          </div>
+          <app-field-error [control]="warehouseForm.get('name')" message="وارد کردن نام انبار حداقل با ۳ کاراکتر الزامی است."></app-field-error>
+        </div>
+    
+        <div class="row">
+        <div class="col-md-12 mb-4">
+          <div class="form-group-custom">
+            <label class="form-label-custom" for="location">آدرس</label>
+
+            <div class="input-wrapper">
+              <textarea
+                id="location"
+                formControlName="location"
+                class="form-control  custom-textarea"
+                placeholder="مثلاً تهران، خیابان ..."
+                rows="5"
+                cols="10"
+                [class.is-invalid]="warehouseForm.get('location')?.invalid && warehouseForm.get('location')?.touched"
+              ></textarea>
+
+              <app-field-error [control]="warehouseForm.get('location')" message="وارد کردن آدرس انبار حداقل با ۳ کاراکتر الزامی است."></app-field-error>
+
+            </div>
+
+          </div>
+        </div>
+        <!-- Actions -->
+        <div class="form-actions">
+          <a routerLink="/admin/warehouses" class="btn btn-light-custom">
+            انصراف
+          </a>
+
+          <button
+            type="submit"
+            class="btn btn-submit-custom"
+            [disabled]="isSubmitting"
+          >
+           <span *ngIf="!isSubmitting">تایید و ثبت انبار</span>
+
+          <span *ngIf="isSubmitting" class="loading-content">
+            <span class="spinner-custom"></span>
+            در حال ثبت...
+          </span>
+         </button>
+        </div>
+      </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<header class="admin-header navbar px-4">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <div class="d-flex align-items-center gap-3">
+      <span class="navbar-brand mb-0 h1 admin-title">
+        پنل مدیریت
+      </span>
+    </div>
+
+<div class="d-flex align-items-center gap-3 admin-user">
+  <span *ngIf="currentUser$ | async as user; else guestTemplate">
+    سلام {{  user.username  || user.phone  }} 👋
+  </span>
+
+  <ng-template #guestTemplate>
+    <span>سلام مهمان 👋</span>
+  </ng-template>
+
+  <button *ngIf="currentUser$ | async as user" class="btn logout-btn btn-sm" (click)="logout()">
+    خروج
+  </button>
+</div>
+
+
+  </div>
+</header>
