@@ -10,6 +10,13 @@
           <span class="material-icons">dashboard</span>
           <span *ngIf="uiService.isSidebarOpen()">داشبورد</span>
         </a>
+      </li>   
+
+      <li routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <a routerLink="/">
+          <span class="material-icons">home</span>
+          <span *ngIf="uiService.isSidebarOpen()">سایت</span>
+        </a>
       </li>
 
       <li routerLinkActive="active">

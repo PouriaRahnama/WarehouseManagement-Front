@@ -172,10 +172,11 @@
           <th>#</th>
           <th>کالا</th>
           <th>تعداد</th>
-            <th>واحد</th>
+          <th>واحد</th>
           <th>حداقل موجودی</th>
           <th>کد کالا</th>
           <th>گزارش  موجودی</th>
+          <th> تاریخچه کالا</th>
         </tr>
       </thead>
 
@@ -188,6 +189,54 @@
           <td>{{ item.minimumStock }}</td>
           <td style="font-size: small;">{{ item.productCode }}</td>
           <td>{{ item.isBelowMinimum ? 'کمتر از حد نرمال' : 'نرمال' }}</td>
+          <td>
+            <button type="button" class="details-btn" (click)="openProductLedgerReport(item.productId,stockReports()!.warehouseId)">
+              <span class="details-icon">👁</span>
+                  <span>مشاهده</span>
+              </button>
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+}
+</app-modal>
+
+<app-modal 
+  [isOpen]="!!productLedgerReport()" 
+  [title]="'جزئیات  تاریخچه کالا'"
+  (close)="closeproductLedgerReportModal()">
+
+@if (productLedgerReport()) {
+
+  <div class="invoice-items-table">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>کد سند </th>
+          <th>نوع سند </th>
+          <th> ورودی  </th>
+          <th> خروجی  </th>
+          <th> بالانس </th>
+          <th> تاریخ  </th>
+
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of productLedgerReport(); let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.documentNumber }}</td>
+          <td>{{ item.documentType | stockDocumentType }}</td>
+          <td>{{ item.incomingQuantity }}</td>
+          <td>{{ item.outgoingQuantity }}</td>
+          <td > {{ item.runningBalance }}</td>
+          <td > {{ item.dateTime | persianDate }}</td>
         </tr>
       </tbody>
 

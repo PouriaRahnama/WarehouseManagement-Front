@@ -11,7 +11,9 @@
   <span *ngIf="currentUser$ | async as user; else guestTemplate">
     سلام {{  user.username  || user.phone  }} 👋
   </span>
-
+  <span *ngIf="currentUser$ | async as user; else guestTemplate">
+    نقش : {{  user.role  }}
+  </span>
   <ng-template #guestTemplate>
     <span>سلام مهمان 👋</span>
   </ng-template>

@@ -7,6 +7,7 @@ import { Injectable } from '@angular/core';
 import { CreateStockDocument } from '../models/create-stock-document.model';
 import { ConfirmStockDocument } from '../models/confirm-stock-document.model';
 import { StockDocument } from '../models/stock-document.model';
+import { ProductLedgerReport } from '../models/product-ledger-report.model';
 
 @Injectable({
   providedIn: 'root'
@@ -41,5 +42,12 @@ export class StockDocumentService {
       `${this.endpoint}/GetAll?Page=${page}&PageSize=${pageSize}&OrderBy=${orderBy}&Filter=${filter}`
       );
     }
+
+  getProductLedgerReport(ProductId: string,WarehouseId:string): Observable<ApiResponse<PaginationResponse<ProductLedgerReport>>> {
+      return this.api.get<ApiResponse<PaginationResponse<ProductLedgerReport>>>(
+      `${this.endpoint}/GetProductLedgerReport?ProductId=${ProductId}&WarehouseId=${WarehouseId}`
+      );
+    }
+
 
 }

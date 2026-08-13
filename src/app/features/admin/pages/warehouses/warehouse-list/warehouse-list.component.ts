@@ -10,12 +10,15 @@ import { WarehouseService } from '../../../../../core/services/warehouse.service
 import { stockReports } from '../../../../../core/models/stock-reports.model';
 import { CommonModule } from '@angular/common';
 import { UnitOfMeasurePipe } from "../../../../../shared/pipes/unit-of-measure.pipe";
+import { StockDocumentService } from '../../../../../core/services/stock-document.service';
+import { ProductLedgerReport } from '../../../../../core/models/product-ledger-report.model';
+import { StockDocumentTypePipe } from "../../../../../shared/pipes/stock-document-type.pipe";
 
 @Component({
   selector: 'app-warehouse-list',
   standalone: true,
-  imports: [PaginationComponent, JalaliDatePipe,ReactiveFormsModule, CommonModule,
-    ModalComponent, RouterLink, UnitOfMeasurePipe],
+  imports: [PaginationComponent, JalaliDatePipe, ReactiveFormsModule, CommonModule,
+    ModalComponent, RouterLink, UnitOfMeasurePipe, StockDocumentTypePipe],
   templateUrl: './warehouse-list.component.html',
   styleUrl: './warehouse-list.component.css'
 })
@@ -25,6 +28,7 @@ export class WarehouseListComponent implements OnInit {
   searchForm!: FormGroup;
   baseUrl!: string;
 
+  productLedgerReport = signal<ProductLedgerReport[] | null>(null);
   stockReports = signal<stockReports | null>(null);
   selectedWarehouse = signal<Warehouse | null>(null);
   warehouses = signal<Warehouse[]>([]);
@@ -36,7 +40,8 @@ export class WarehouseListComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private warehouseService: WarehouseService
+    private warehouseService: WarehouseService,
+    private stockDocumentService: StockDocumentService
   ) {}
 
   ngOnInit(): void { 
@@ -119,5 +124,28 @@ export class WarehouseListComponent implements OnInit {
         error: (error) => {},
       });
   }
+
+  openProductLedgerReport(productId:string,warehouseId: string): void{
+    let filters: string[] = [];
+    filters.push(`warehouseId=${warehouseId}`); 
+    const filter = filters.join(',');
+
+    this.stockDocumentService.getProductLedgerReport(productId,warehouseId)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.productLedgerReport.set(response.data.items);
+          }
+        },
+        error: (error) => {},
+      });
+  }
+
+  closeproductLedgerReportModal(){
+      this.productLedgerReport.set(null);
+  }
+
+
 
 }
