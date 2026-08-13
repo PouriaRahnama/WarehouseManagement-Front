@@ -7,26 +7,24 @@ import { PaginationComponent } from "../../../../../shared/components/pagination
 import { JalaliDatePipe } from "../../../../../shared/pipes/jalali-date.pipe";
 import { ApiService } from '../../../../../core/services/api.service';
 import { ModalComponent } from "../../../../../shared/components/modal/modal.component";
-import { StockDocument } from "../../../../../core/models/StockDocument.model";
+import { StockDocument } from "../../../../../core/models/stock-document.model";
 import { StockDocumentService } from "../../../../../core/services/stock-document.service";
 import { StockDocumentTypePipe } from "../../../../../shared/pipes/stock-document-type.pipe";
 import { StockDocumentStatusPipe } from "../../../../../shared/pipes/stock-document-status.pipe";
 import { WarehouseService } from "../../../../../core/services/warehouse.service";
 import { DOC_STATUS_OPTION, DocStatusOption } from "../../../../../core/models/doc-statuse.constant";
 import { DOC_TYPE_OPTION, DocTypeOption } from "../../../../../core/models/doc-type.constant";
-import { ConfirmStockDocument } from "../../../../../core/models/confirm-StockDocument.model";
+import { ConfirmStockDocument } from "../../../../../core/models/confirm-stock-document.model";
 import { ToastrService } from "ngx-toastr";
 
 @Component({
   selector: 'app-stock-document-list',
   standalone: true,
   imports: [CreateInStockDocumentModalComponent, CommonModule, PaginationComponent, JalaliDatePipe,
-    ReactiveFormsModule,
-    ModalComponent, StockDocumentTypePipe, StockDocumentStatusPipe],
+    ReactiveFormsModule,ModalComponent, StockDocumentTypePipe, StockDocumentStatusPipe],
   templateUrl: './stock-document-list.component.html',
   styleUrl: './stock-document-list.component.css'
 })
-
 
 export class StockDocumentListComponent implements OnInit {
 
@@ -34,34 +32,33 @@ export class StockDocumentListComponent implements OnInit {
   baseUrl!: string;
 
   stockDocuments = signal<StockDocument[]>([]);
+  selectedStockDocument = signal<StockDocument | null>(null);
   loading = signal(false);
   totalCount = signal(0);
   totalPages = signal(0);
   page = signal(1);
   pageSize = signal(5);
+
+  confirmStockDoc : ConfirmStockDocument | null = null;
   statuses : DocStatusOption[] = DOC_STATUS_OPTION;
   types : DocTypeOption[] = DOC_TYPE_OPTION;
-  selectedStockDocument: StockDocument | null = null;
-  confirmStockDoc : ConfirmStockDocument | null = null;
 
   constructor(
     private toastr: ToastrService,
     private fb: FormBuilder,
-    private stockDocumentService: StockDocumentService, private warehouseService: WarehouseService,
+    private stockDocumentService: StockDocumentService,
+    private warehouseService: WarehouseService,
     private apiService:ApiService
   ) {}
 
   ngOnInit(): void {
     this.baseUrl = this.apiService.baseUrlForImages;
-    
     this.searchForm = this.fb.group({
       number: [''],
       status: [null],
       type: [null],
     });
-
     this.loadStockDocuments();
-
     this.searchForm.valueChanges.pipe(debounceTime(500)).subscribe(() => {
       this.page.set(1);
       this.loadStockDocuments();
@@ -76,15 +73,9 @@ export class StockDocumentListComponent implements OnInit {
     const type = this.searchForm.get('type')?.value ?? 0;
     let filters: string[] = [];
 
-    if (number) {
-      filters.push(`number=*${number}`);
-    }
-    if (status) {
-      filters.push(`status=${status}`);
-    }
-    if (type) {
-      filters.push(`type=${type}`);
-    }
+    if (number) {filters.push(`number=*${number}`);}
+    if (status) {filters.push(`status=${status}`);}
+    if (type) {filters.push(`type=${type}`);}
     const filter = filters.join(',');
 
     this.stockDocumentService
@@ -93,17 +84,13 @@ export class StockDocumentListComponent implements OnInit {
       .subscribe({
         next: (response) => {
           if (response.success) {
-
             const stockDocuments = response.data.items;
-
             stockDocuments.forEach(c => {
-
               if(c.toWarehouseId){
                   this.warehouseService.getByWarehouseId(`${c.toWarehouseId}`).subscribe(res => {
                     c.toWarehouseIdName = res.data.name; 
                   });
               }
-   
               if(c.fromWarehouseId){
                   this.warehouseService.getByWarehouseId(`${c.fromWarehouseId}`).subscribe(res => {
                     c.fromWarehouseName =  res.data.name; 
@@ -130,7 +117,7 @@ export class StockDocumentListComponent implements OnInit {
   }
 
   openDetails(stockDocument: StockDocument) {
-    this.selectedStockDocument = stockDocument;
+    this.selectedStockDocument.set(stockDocument);
   }
 
   confirm(id: string) {
@@ -149,12 +136,10 @@ export class StockDocumentListComponent implements OnInit {
   }
 
   closeModal() {
-    this.selectedStockDocument = null;
+    this.selectedStockDocument.set(null);
   }
 
-  
   showCreateDocModal = false;
-
   openCreateDocModal(): void {
     this.showCreateDocModal = true;
   }

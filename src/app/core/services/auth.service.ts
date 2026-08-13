@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
-import { BehaviorSubject, EMPTY, map, Observable, ReplaySubject, tap } from 'rxjs';
+import { BehaviorSubject, EMPTY, Observable, tap } from 'rxjs';
 import { ApiResponse } from '../models/api-response.model';
 import { register } from '../models/register.model';
 import { login } from '../models/login.model';
@@ -10,12 +10,12 @@ import { User } from '../models/user.model';
 @Injectable({
   providedIn: 'root'
 })
+
 export class AuthService {
 
   constructor(private api:ApiService) {}
 
   private readonly endpoint = 'User'; 
-
   private readonly accessTokenKey = 'accessToken';
   private readonly refreshTokenKey = 'refreshToken';
   private readonly accessTokenExpiresKey = 'accessTokenExpires';
@@ -48,16 +48,14 @@ export class AuthService {
     this.clearTokens();
     this.currentUserSource.next(null);
 
-    if (!refreshToken) {
-      return;
-    }
+    if (!refreshToken) {return;}
 
     this.logoutUser(refreshToken)
       .subscribe({
         next: () => {},
         error: (err) => {}
       });
-}
+  }
 
   getCurrentUser(): Observable<ApiResponse<User>> {
     return this.api.get<ApiResponse<User>>(`${this.endpoint}/GetCurrentUser`);
@@ -70,15 +68,11 @@ export class AuthService {
         tap((response) => {
           if (response.success) {
             this.setCurrentUser(response.data);
-          } else {
-            this.setCurrentUser(null);
-          }
+          } else {this.setCurrentUser(null);}
         }),
       );
     }
-    else{
-      return EMPTY;
-    }
+    else{return EMPTY;}
   }
 
   setCurrentUser(user: User | null): void {

@@ -22,36 +22,32 @@ export class CreateInStockDocumentModalComponent implements OnInit {
   currentStep = signal(1);
   isSubmitting = signal(false);
 
-
   @Output() closeModal = new EventEmitter<void>();
   @Output() createDocCreated = new EventEmitter<void>();
 
-  warehouses: GetWarehouses[] = [];
-  products: GetProducts[] = [];
+  warehouses = signal<GetWarehouses[]>([]);
+  products= signal<GetProducts[]>([]);
 
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
     private warehouseService: WarehouseService,
     private stockDocumentService: StockDocumentService,
-    private toastr: ToastrService,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
     this.createInForm = this.fb.group({
       toWarehouseId: [null],
       fromWarehouseId: [null],
-      items: this.fb.array([]), // اقلام سند 
+      items: this.fb.array([]), 
     });
-
     this.warehouseService.getWarehouses().subscribe((res) => {
-      this.warehouses = res.data.items;
+      this.warehouses.set(res.data.items);
     });
-
     this.productService.getProducts().subscribe((res) => {
-      this.products = res.data.items;
+      this.products.set(res.data.items);
     });
-
     this.addItem();
   }
 
@@ -64,7 +60,6 @@ export class CreateInStockDocumentModalComponent implements OnInit {
       productId: [null, Validators.required],
       quantity: [1, [Validators.required, Validators.min(1)]]
     });
-
     this.items.push(itemForm);
   }
 
@@ -122,7 +117,6 @@ export class CreateInStockDocumentModalComponent implements OnInit {
         this.isSubmitting.set(false);
         return;
       }
-
       this.stockDocumentService.createTransferStockDocument(this.createInForm.value).subscribe({
         next: (res) => {
             this.isSubmitting.set(false);
@@ -132,10 +126,6 @@ export class CreateInStockDocumentModalComponent implements OnInit {
         error: () => (this.isSubmitting.set(false)),
       });
     }
-
-  
-
-
 
   }
 }

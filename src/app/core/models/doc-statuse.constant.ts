@@ -1,5 +1,3 @@
-// unit-of-measure.constant.ts
-
 export interface DocStatusOption {
   id: number;
   label: string;

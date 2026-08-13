@@ -34,11 +34,9 @@ export class ProductFormComponent implements OnInit {
     private apiService:ApiService,
     private router: Router,
     private toastr: ToastrService,
-    private route: ActivatedRoute) {
-  }
+    private route: ActivatedRoute) {}
 
   ngOnInit(): void {
-
     this.initForm();
 
     const idParam = this.route.snapshot.paramMap.get('id');

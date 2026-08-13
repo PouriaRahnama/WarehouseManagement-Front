@@ -90,7 +90,7 @@
                   <td>{{  stockDocument.fromWarehouseName ?? '-'}}</td> 
                   <td class="date-cell">{{ stockDocument.createdDateTime | persianDate }}</td>
                   <td class="action-cell">
-                    <button type="button" class="details-btn" (click)="openDetails(stockDocument)">
+                    <button type="button" class="details-btn m-1" (click)="openDetails(stockDocument)">
                         <span class="details-icon">👁</span>
                         <span>جزئیات</span>
                     </button>
@@ -128,38 +128,39 @@
     </div>
   </div>
 </div>
+
 <app-modal 
-  [isOpen]="!!selectedStockDocument" 
+  [isOpen]="!!selectedStockDocument()" 
   [title]="'جزئیات سند'"
   (close)="closeModal()">
 
-@if (selectedStockDocument) {
+@if (selectedStockDocument()) {
   <!-- اطلاعات اصلی فاکتور -->
   <div class="invoice-info-grid">
 
     <div class="info-item">
       <span>نوع سند:  </span>
-      <strong>{{selectedStockDocument.type | stockDocumentType }}</strong>
+      <strong>{{selectedStockDocument()?.type | stockDocumentType }}</strong>
     </div>
 
     <div class="info-item">
       <span>وضعیت سند:</span>
-      <strong>{{selectedStockDocument.status  | stockDocumentStatus}}</strong>
+      <strong>{{selectedStockDocument()?.status  | stockDocumentStatus}}</strong>
     </div>
 
     <div class="info-item">
       <span> انتفال به انبار: </span>
-      <strong>{{selectedStockDocument.toWarehouseIdName ?? '-' }}</strong>
+      <strong>{{selectedStockDocument()?.toWarehouseIdName ?? '-' }}</strong>
     </div>
 
       <div class="info-item">
       <span> خروج از انبار: </span>
-      <strong>{{selectedStockDocument.fromWarehouseName ?? '-' }}</strong>
+      <strong>{{selectedStockDocument()?.fromWarehouseName ?? '-' }}</strong>
     </div>
 
     <div class="info-item">
       <span>تاریخ ثبت</span>
-      <strong>{{selectedStockDocument.createdDateTime | persianDate}}</strong>
+      <strong>{{selectedStockDocument()?.createdDateTime | persianDate}}</strong>
     </div>
 
   </div>
@@ -176,7 +177,7 @@
       </thead>
 
       <tbody>
-        <tr *ngFor="let item of selectedStockDocument.stockDocumentItemsDto; let i = index">
+        <tr *ngFor="let item of selectedStockDocument()?.stockDocumentItemsDto; let i = index">
           <td>{{ i + 1 }}</td>
           <td>{{ item.productName }}</td>
           <td>{{ item.quantity }}</td>
@@ -188,7 +189,6 @@
   </div>
 }
 </app-modal>
-
 
  <app-create-in-stock-document-modal
   *ngIf="showCreateDocModal"

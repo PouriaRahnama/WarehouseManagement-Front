@@ -5,10 +5,11 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
+
 export class ApiService {
 
-  constructor(private httpClient:HttpClient) { 
-  }
+  constructor(private httpClient:HttpClient) {}
+
   public baseUrlForImages ='https://localhost:7037';
   private baseUrl = 'https://localhost:7037/api';
 
@@ -20,7 +21,4 @@ export class ApiService {
     return this.httpClient.post<T>(`${this.baseUrl}/${url}`, data);
   }
 
-
-
-  
 }

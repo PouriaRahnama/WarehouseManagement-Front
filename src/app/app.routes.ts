@@ -17,6 +17,8 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: AdminLayoutComponent,
+    canActivate:[authGuard],
+    canActivateChild: [authGuard],
     children: [
       {
         path: '',
@@ -24,5 +26,5 @@ export const routes: Routes = [
       },
     ]
   },
-{ path: '**', redirectTo: '' }
+  { path: '**', redirectTo: '' }
 ];

@@ -7,31 +7,30 @@ export const authGuard: CanActivateFn = (route, state): boolean | UrlTree  | Obs
   const authService = inject(AuthService);
   const router = inject(Router);
 
-//   const token = authService.getAccessToken();
-//   if (!token) {
-//     return createLoginUrlTree(router, state.url);
-//   }
+  const token = authService.getAccessToken();
+  if (!token) {
+    return createLoginUrlTree(router, state.url);
+  }
 
-//   return authService.loadCurrentUser().pipe(
-//       map((response) => {
-//         if (!response || !response.success) {
-//         return createLoginUrlTree(router, state.url);
-//         }
-//         return true;
-//       }),
-//       catchError(() =>
-//         of(
-//           createLoginUrlTree(router, state.url)
-//         ),
-//       ),
-//     );
+  return authService.loadCurrentUser().pipe(
+      map((response) => {
+        if (!response || !response.success) {
+        return createLoginUrlTree(router, state.url);
+        }
+        return true;
+      }),
+      catchError(() =>
+        of(
+          createLoginUrlTree(router, state.url)
+        ),
+      ),
+    );
 
-// } 
+} 
 
-// function createLoginUrlTree(router: Router, returnUrl: string): UrlTree {
-//   return router.createUrlTree(['/login'], {
-//     queryParams: { returnUrl }
-//   });
+function createLoginUrlTree(router: Router, returnUrl: string): UrlTree {
+  return router.createUrlTree(['/login'], {
+    queryParams: { returnUrl }
+  });
 
- return true;
 }

@@ -35,9 +35,11 @@ export class ProductsComponent {
     this.loadProducts();
   }
 
-  constructor(private productService: ProductService,private apiService:ApiService,private fb: FormBuilder,
-        private router: Router,private route: ActivatedRoute) { 
-  }
+  constructor(private productService: ProductService,
+    private apiService:ApiService,
+    private fb: FormBuilder,
+    private router: Router,
+    private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.baseUrl = this.apiService.baseUrlForImages;
@@ -46,7 +48,6 @@ export class ProductsComponent {
     this.searchForm = this.fb.group({
      q: params['q'] || '',
     searchBy: params['searchBy'] || 'name'
-
     });
     this.loadProducts();
   }

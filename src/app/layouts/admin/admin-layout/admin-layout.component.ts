@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from "@angular/router";
 import { AdminFooterComponent } from "../components/admin-footer/admin-footer.component";
 import { AdminSidebarComponent } from "../components/admin-sidebar/admin-sidebar.component";

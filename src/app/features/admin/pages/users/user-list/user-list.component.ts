@@ -39,14 +39,11 @@ export class UserListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.searchForm = this.fb.group({
       username: [''],
       phone: ['']
     })
-
     this.loadUsers();
-
     this.searchForm.valueChanges.pipe(debounceTime(500)).subscribe(() => {
       this.page.set(1);
       this.loadUsers();
@@ -60,32 +57,27 @@ export class UserListComponent implements OnInit {
 
   loadUsers():void{ 
       this.loading.set(true);
-
       const username = this.searchForm.get('username')?.value?.trim();
       const phone = this.searchForm.get('phone')?.value?.trim();
       let filters: string[] = [];
 
-      if (username) {
-        filters.push(`username=*${username}`);
-      }
-      if (phone) {
-        filters.push(`phone=*${phone}`);
-      }
+      if (username) {filters.push(`username=*${username}`);}
+      if (phone) {filters.push(`phone=*${phone}`);}
       const filter = filters.join(',');
 
-    this.userService.getAllUsers(this.page(), this.pageSize(),'',filter)
-    .pipe(
-      finalize(() => this.loading.set(false))
-    ).subscribe({
-      next: (response) => {
-        if (response.success) {
-          this.users.set(response.data.items);
-          this.totalCount.set(response.data.totalCount);
-          this.totalPages.set(response.data.totalPages);
-        }
-      },
-      error: (error) => {}
-    });   
+      this.userService.getAllUsers(this.page(), this.pageSize(),'',filter)
+      .pipe(
+        finalize(() => this.loading.set(false))
+      ).subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.users.set(response.data.items);
+            this.totalCount.set(response.data.totalCount);
+            this.totalPages.set(response.data.totalPages);
+          }
+        },
+        error: (error) => {}
+      });   
   }
 
   clearFilters(): void {

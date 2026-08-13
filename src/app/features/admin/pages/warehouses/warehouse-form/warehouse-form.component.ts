@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ApiService } from '../../../../../core/services/api.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { CommonModule } from '@angular/common';
@@ -10,6 +9,7 @@ import { ApiResponse } from '../../../../../core/models/api-response.model';
 import { WarehouseService } from '../../../../../core/services/warehouse.service';
 import { UpdateWarehouse } from '../../../../../core/models/update-warehouse.model';
 import { CreateWarehouse } from '../../../../../core/models/create-warehouse.model';
+
 @Component({
   selector: 'app-warehouse-form',
   standalone: true,
@@ -17,7 +17,9 @@ import { CreateWarehouse } from '../../../../../core/models/create-warehouse.mod
   templateUrl: './warehouse-form.component.html',
   styleUrl: './warehouse-form.component.css'
 })
+
 export class WarehouseFormComponent {
+
   warehouseForm!: FormGroup;
   isSubmitting: boolean = false;
   warehouseId: string | null = null;
@@ -25,11 +27,9 @@ export class WarehouseFormComponent {
 
   constructor(private fb: FormBuilder,
     private warehouseService:WarehouseService,
-    private apiService:ApiService,
     private router: Router,
     private toastr: ToastrService,
-    private route: ActivatedRoute) {
-  }
+    private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.initForm();
@@ -92,7 +92,6 @@ export class WarehouseFormComponent {
         },
         error: (err) => {}
       });  
-
     } 
     else {
       this.warehouseForm.markAllAsTouched(); 

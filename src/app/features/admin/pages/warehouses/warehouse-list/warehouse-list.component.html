@@ -76,6 +76,10 @@
                         <span class="details-icon">👁</span>
                         <span>جزئیات</span>
                     </button>
+                    <button type="button" class="details-btn m-1" (click)="openStockReports(warehouse.warehouseId)">
+                        <span class="details-icon">👁</span>
+                        <span>موجودی </span>
+                    </button>
                      <a [routerLink]="['/admin/warehouses/edit', warehouse.warehouseId]" class="edit-btn text-decoration-none">
                         <span>ویرایش</span>
                      </a>
@@ -110,33 +114,85 @@
 </div>
 
 <app-modal 
-  [isOpen]="!!selectedWarehouse" 
+  [isOpen]="!!selectedWarehouse()" 
   [title]="'جزئیات انبار'"
   (close)="closeModal()">
 
-@if (selectedWarehouse) {
+@if (selectedWarehouse()) {
+  <div class="invoice-info-grid">
+
+    <div class="info-item">
+      <span>نام :  </span>
+      <strong>{{selectedWarehouse()?.name}}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>کد:  </span>
+      <strong>{{selectedWarehouse()?.code}}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>آدرس انبار::</span>
+      <strong>{{selectedWarehouse()?.location }}</strong>
+    </div>
+
+    <div class="info-item">
+      <span>تاریخ ثبت:</span>
+      <strong>{{selectedWarehouse()?.createdDateTime | persianDate}}</strong>
+    </div>
+  </div>
+
+}
+</app-modal>
+
+<app-modal 
+  [isOpen]="!!stockReports()" 
+  [title]="'جزئیات موجودی انبار'"
+  (close)="closeStockReportsModal()">
+
+@if (stockReports()) {
   <!-- اطلاعات اصلی فاکتور -->
   <div class="invoice-info-grid">
 
     <div class="info-item">
       <span>نام :  </span>
-      <strong>{{selectedWarehouse.name}}</strong>
-    </div>
-
-    <div class="info-item">
-      <span>کد:  </span>
-      <strong>{{selectedWarehouse.code}}</strong>
-    </div>
-
-    <div class="info-item">
-      <span>آدرس انبار::</span>
-      <strong>{{selectedWarehouse.location }}</strong>
+      <strong>{{stockReports()?.warehouseName}}</strong>
     </div>
 
     <div class="info-item">
       <span>تاریخ ثبت:</span>
-      <strong>{{selectedWarehouse.createdDateTime | persianDate}}</strong>
+      <strong>{{stockReports()?.createdDateTime | persianDate}}</strong>
     </div>
+  </div>
+
+  <div class="invoice-items-table">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>کالا</th>
+          <th>تعداد</th>
+            <th>واحد</th>
+          <th>حداقل موجودی</th>
+          <th>کد کالا</th>
+          <th>گزارش  موجودی</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of stockReports()?.products; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.productName }}</td>
+          <td>{{ item.quantity }}</td>
+           <td>{{ item.unitOfMeasure | unitLabel }}</td>
+          <td>{{ item.minimumStock }}</td>
+          <td style="font-size: small;">{{ item.productCode }}</td>
+          <td>{{ item.isBelowMinimum ? 'کمتر از حد نرمال' : 'نرمال' }}</td>
+        </tr>
+      </tbody>
+
+    </table>
+
   </div>
 
 }

@@ -28,8 +28,12 @@ export class ErrorInterceptor implements HttpInterceptor {
             }
             break;
 
-          case 401:
-                this.toastr.warning(errorData?.message, 'عدم دسترسی');
+            case 401:
+                this.toastr.warning(errorData?.message, 'لطفاً وارد حساب کاربری خود شوید.');
+            break;
+
+          case 403:
+                this.toastr.warning(errorData?.message, 'عدم مجوز دسترسی');
             break;
 
           case 404:

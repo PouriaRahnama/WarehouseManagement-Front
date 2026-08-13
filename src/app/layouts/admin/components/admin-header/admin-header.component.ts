@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { AuthService } from '../../../../core/services/auth.service';
-import { User } from '../../../../core/models/user.model';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 

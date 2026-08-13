@@ -116,47 +116,46 @@
 </div>
 
 <app-modal 
-  [isOpen]="!!selectedProduct" 
-  [title]="'جزئیات محصول: ' + selectedProduct?.name"
+  [isOpen]="!!selectedProduct()" 
+  [title]="'جزئیات محصول: ' + selectedProduct()?.name"
   (close)="closeModal()">
 
-@if (selectedProduct) {
-  <!-- اطلاعات اصلی فاکتور -->
+@if (selectedProduct() ; as product) {
   <div class="invoice-info-grid">
 
     <div class="info-item">
       <span>کد:  </span>
-      <strong>{{selectedProduct.code}}</strong>
+      <strong>{{product.code}}</strong>
     </div>
 
     <div class="info-item">
       <span>قیمت:</span>
-      <strong>{{selectedProduct.price | separateAmount}}</strong>
+      <strong>{{product.price | separateAmount}}</strong>
     </div>
 
     <div class="info-item">
       <span>  فعال / غیرفعال: </span>
-      <strong>{{selectedProduct.isActive | status }}</strong>
+      <strong>{{product.isActive | status }}</strong>
     </div>
 
     <div class="info-item">
       <span> واحد: </span>
-      <strong>{{selectedProduct.unitOfMeasure | unitLabel}}</strong>
+      <strong>{{product.unitOfMeasure | unitLabel}}</strong>
     </div>
 
     <div class="info-item">
       <span> حداقل موجودی:</span>
-      <strong>{{selectedProduct.minimumStock }}</strong>
+      <strong>{{product.minimumStock }}</strong>
     </div>
 
     <div class="info-item">
       <span>تاریخ ثبت:</span>
-      <strong>{{selectedProduct.createdDateTime | persianDate}}</strong>
+      <strong>{{product.createdDateTime | persianDate}}</strong>
     </div>
   </div>
 
   <div class="text-center mt-3">
-      <img [src]="selectedProduct.imagePath ? baseUrl + selectedProduct.imagePath : 'images/no-image.png'" 
+      <img [src]="product.imagePath ? baseUrl + product.imagePath : 'images/no-image.png'" 
              class="img-fluid rounded" style="max-height: 200px;">
   </div>
 }

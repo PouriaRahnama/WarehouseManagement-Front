@@ -6,14 +6,16 @@ import { PaginationResponse } from '../models/pagination-response.model';
 import { GetWarehouses, Warehouse } from '../models/warehouse.model';
 import { CreateWarehouse } from '../models/create-warehouse.model';
 import { UpdateWarehouse } from '../models/update-warehouse.model';
+import { stockReports } from '../models/stock-reports.model';
 
 @Injectable({
   providedIn: 'root'
 })
+
 export class WarehouseService {
 
-  constructor(private api:ApiService) { }
-  private readonly endpoint = 'Warehouse'; 
+  constructor(private api:ApiService) {}
+    private readonly endpoint = 'Warehouse'; 
 
     getAllWarehouses(page: number = 1,
       pageSize: number = 8,
@@ -43,5 +45,13 @@ export class WarehouseService {
       return this.api.post<ApiResponse<boolean>>(`${this.endpoint}/Update`, updateWarehouse);
     }
 
-  
+    getStockReports(page: number = 1,
+      pageSize: number = 8,
+      orderBy: string = '',
+      filter: string = ''): Observable<ApiResponse<PaginationResponse<stockReports>>> {
+      return this.api.get<ApiResponse<PaginationResponse<stockReports>>>(
+      `${this.endpoint}/GetStockReports?Page=${page}&PageSize=${pageSize}&OrderBy=${orderBy}&Filter=${filter}`
+      );
+    }
+
 }

@@ -1,4 +1,3 @@
-
 export interface StockDocumentItem {
   stockDocumentId: string; 
   productId: string;  

@@ -35,7 +35,6 @@ export class RegisterComponent implements OnInit {
   }
 
   onSubmit(): void {
-    
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;
@@ -47,10 +46,7 @@ export class RegisterComponent implements OnInit {
         .pipe(finalize(() => (this.isSubmitting = false)))
         .subscribe({
           next: (res) => {
-            this.toastr.success(
-              res.message || 'حساب کاربری با موفقیت ایجاد شد',
-              'موفق',
-            );
+            this.toastr.success(res.message || 'حساب کاربری با موفقیت ایجاد شد','موفق',);
             this.router.navigate(['/login']);
           },
           error: (err) => {},

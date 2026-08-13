@@ -14,7 +14,6 @@ export class UserService {
   constructor(private api:ApiService) { }
   private readonly endpoint = 'User'; 
 
-
   getAllUsers(page: number = 1,
     pageSize: number = 8,
     orderBy: string = '',
@@ -23,6 +22,5 @@ export class UserService {
     `${this.endpoint}/GetAll?Page=${page}&PageSize=${pageSize}&OrderBy=${orderBy}&Filter=${filter}`
     );
   }
-
 
 }

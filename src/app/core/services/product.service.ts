@@ -9,10 +9,11 @@ import { HttpParams } from '@angular/common/http';
 @Injectable({
   providedIn: 'root'
 })
+
 export class ProductService {
   
-  constructor(private api:ApiService) { }
-  private readonly endpoint = 'Product'; 
+    constructor(private api:ApiService) { }
+    private readonly endpoint = 'Product'; 
 
     getAllProducts(page: number = 1,
       pageSize: number = 8,

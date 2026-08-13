@@ -15,8 +15,7 @@ import { UnitOfMeasurePipe } from "../../../../../shared/pipes/unit-of-measure.p
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [PaginationComponent, JalaliDatePipe,
-     ReactiveFormsModule, SeparateAmountPipe,
+  imports: [PaginationComponent, JalaliDatePipe,ReactiveFormsModule, SeparateAmountPipe,
       ModalComponent,RouterLink,StatusPipe,UnitOfMeasurePipe],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css',
@@ -26,14 +25,14 @@ export class ProductListComponent implements OnInit {
   searchForm!: FormGroup;
   baseUrl!: string;
 
+  selectedProduct = signal<Product | null>(null);
   products = signal<Product[]>([]);
   loading = signal(false);
   totalCount = signal(0);
   totalPages = signal(0);
   page = signal(1);
   pageSize = signal(5);
-  selectedProduct: Product | null = null;
-  
+
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
@@ -41,15 +40,12 @@ export class ProductListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.baseUrl = this.apiService.baseUrlForImages;
-    
+    this.baseUrl = this.apiService.baseUrlForImages;  
     this.searchForm = this.fb.group({
       name: [''],
       code: [''],
     });
-
     this.loadProducts();
-
     this.searchForm.valueChanges.pipe(debounceTime(500)).subscribe(() => {
       this.page.set(1);
       this.loadProducts();
@@ -63,12 +59,8 @@ export class ProductListComponent implements OnInit {
     const code = this.searchForm.get('code')?.value?.trim();
     let filters: string[] = [];
 
-    if (name) {
-      filters.push(`name=*${name}`);
-    }
-    if (code) {
-      filters.push(`code=*${code}`);
-    }
+    if (name) {filters.push(`name=*${name}`);}
+    if (code) {filters.push(`code=*${code}`);}
     const filter = filters.join(',');
 
     this.productService
@@ -96,12 +88,11 @@ export class ProductListComponent implements OnInit {
   }
 
   openDetails(product: Product) {
-    this.selectedProduct = product;
+    this.selectedProduct.set(product);
   }
 
   closeModal() {
-    this.selectedProduct = null;
+    this.selectedProduct.set(null);
   }
 
-  
 }

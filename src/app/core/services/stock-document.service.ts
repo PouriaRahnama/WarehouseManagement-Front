@@ -4,19 +4,18 @@ import { Observable } from 'rxjs';
 import { ApiResponse } from '../models/api-response.model';
 import { PaginationResponse } from '../models/pagination-response.model';
 import { Injectable } from '@angular/core';
-import { CreateStockDocument } from '../models/create-InStockDocument.model';
-import { StockDocument } from '../models/StockDocument.model';
-import { ConfirmStockDocument } from '../models/confirm-StockDocument.model';
-
+import { CreateStockDocument } from '../models/create-stock-document.model';
+import { ConfirmStockDocument } from '../models/confirm-stock-document.model';
+import { StockDocument } from '../models/stock-document.model';
 
 @Injectable({
   providedIn: 'root'
 })
+
 export class StockDocumentService {
 
-  constructor(private api:ApiService) { }
+  constructor(private api:ApiService) {}
   private readonly endpoint = 'StockDocument'; 
-
 
   createInStockDocument(createInStockDocument: CreateStockDocument): Observable<ApiResponse<string>> {
     return this.api.post<ApiResponse<string>>(`${this.endpoint}/CreateIn`, createInStockDocument);
@@ -42,7 +41,5 @@ export class StockDocumentService {
       `${this.endpoint}/GetAll?Page=${page}&PageSize=${pageSize}&OrderBy=${orderBy}&Filter=${filter}`
       );
     }
-
-
 
 }

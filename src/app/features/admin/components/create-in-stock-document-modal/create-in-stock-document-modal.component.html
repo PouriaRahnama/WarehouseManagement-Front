@@ -26,7 +26,7 @@
           <label>انبار مبدا را انتخاب کنید (جهت سند خروج کالا) </label>
           <select formControlName="fromWarehouseId" class="form-control">
             <option [ngValue]="null">انتخاب کنید...</option>
-            <option *ngFor="let w of warehouses" [ngValue]="w.warehouseId">{{ w.name }}</option>
+            <option *ngFor="let w of warehouses()" [ngValue]="w.warehouseId">{{ w.name }}</option>
           </select>
         <app-field-error [control]="createInForm.get('fromWarehouseId')"
          message= "انتخاب انبار الزامی است"></app-field-error>
@@ -36,7 +36,7 @@
           <label>انبار مقصد را انتخاب کنید (جهت سند ورود کالا) </label>
           <select formControlName="toWarehouseId" class="form-control">
             <option [ngValue]="null">انتخاب کنید...</option>
-            <option *ngFor="let w of warehouses" [ngValue]="w.warehouseId">{{ w.name }}</option>
+            <option *ngFor="let w of warehouses()" [ngValue]="w.warehouseId">{{ w.name }}</option>
           </select>
         <app-field-error [control]="createInForm.get('toWarehouseId')"
          message= "انتخاب انبار الزامی است"></app-field-error>
@@ -60,7 +60,7 @@
       <div class="form-group">
         <select formControlName="productId" class="form-control">
           <option [ngValue]="null">انتخاب محصول...</option>
-          <option *ngFor="let p of products" [ngValue]="p.productId">
+          <option *ngFor="let p of products()" [ngValue]="p.productId">
             {{ p.name }}
           </option>
         </select>
